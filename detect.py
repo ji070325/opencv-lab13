@@ -3,6 +3,9 @@ import os
 import cv2
 
 IMG_PATH = "my.jpg"
+print("현재 폴더 파일 목록:", os.listdir("."))
+print("my.jpg 존재 여부:", os.path.exists(IMG_PATH))
+print("my.jpg 파일 크기(bytes):", os.path.getsize(IMG_PATH) if os.path.exists(IMG_PATH) else None)
 os.makedirs("output", exist_ok=True)
 
 # 큰 사진은 파라미터 조정이 어려워서 가로 800px로 줄여요
