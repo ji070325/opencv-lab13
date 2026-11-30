@@ -28,9 +28,8 @@ lines = cv2.HoughLinesP(canny, 1, math.pi / 180, HOUGH_THRESHOLD,
                         minLineLength=MIN_LINE_LENGTH, maxLineGap=MAX_LINE_GAP)
 print("Number of detected lines =", 0 if lines is None else len(lines))
 if lines is not None:
-    for i in lines:
-        x1, y1, x2, y2 = i[0]
-        cv2.line(dst_lines, (x1, y1), (x2, y2), (0, 0, 255), 2)
+    for x1, y1, x2, y2 in lines.reshape(-1, 4):
+        cv2.line(dst_lines, (int(x1), int(y1)), (int(x2), int(y2)), (0, 0, 255), 2)
 cv2.imwrite("output/lines.jpg", dst_lines)
 cv2.imwrite("output/canny.jpg", canny)
 
